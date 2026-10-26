@@ -1,0 +1,24 @@
+Native test set: 255 rows | gold labels: {'positive': 148, 'negative': 107}
+Inference device: cuda
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]Loading weights: 100%|██████████| 201/201 [00:00<00:00, 6147.99it/s]
+
+============================================================
+| Evaluation Dataset | Metric | Published Target | Our Score | Difference from Published Target |
+|---|---|---|---|---|
+| Benchmark Test | Accuracy | 90.7% | 82.71% | -7.99 pts |
+| Native Odia Test | Accuracy | N/A | 78.04% | N/A |
+
+| Comparison | Score |
+|---|---|
+| Benchmark Score | 82.71% |
+| Native Odia Score | 78.04% |
+| Translationese Gap | +4.67 pts |
+
+
+Native accuracy 95% bootstrap CI: [72.9%, 83.1%] (n=255); majority-class baseline: 58.0%.
+Native F1 (positive): 0.822 | macro-F1: 0.768
+Confusion matrix (gold rows / predicted cols, neg,pos): [[70, 37], [19, 129]]
+Gap = benchmark score - native Odia score (positive = model does worse on native Odia).
+
+============================================================
+Saved to runs/full : native_test_predictions.csv, native_eval_results.json, results_tables.md
