@@ -1,0 +1,133 @@
+{
+  "group": 8,
+  "task": "Sentiment Analysis (binary: negative / positive)",
+  "model": "ai4bharat/IndicBERTv2-MLM-only",
+  "model_commit": "8598f13fe52443bc3fc054fcd665944560145b5c",
+  "protocol": "fresh pretrained weights; native train file only; val split from train only; test read only after training and seed selection; no benchmark data; prediction = argmax (no threshold tuning)",
+  "settings": {
+    "batch_size": 32,
+    "learning_rate": 3e-05,
+    "epochs": 3,
+    "warmup_ratio": 0.06,
+    "weight_decay": 0.01,
+    "max_len": 128,
+    "precision": "bf16",
+    "optimizer": "AdamW",
+    "schedule": "linear with warmup",
+    "grad_clip": 1.0,
+    "seeds": [
+      42
+    ],
+    "split_seed": 42,
+    "val_frac": 0.15,
+    "epoch_selection": "best validation accuracy (ties: earlier epoch)",
+    "seed_selection": "best validation accuracy (ties: lower val loss, then lower seed)"
+  },
+  "environment": {
+    "torch": "2.14.0+cu130",
+    "transformers": "5.17.0",
+    "device": "NVIDIA RTX A4500"
+  },
+  "data": {
+    "train_file": "01_sentiment_groups_1_8_train.jsonl",
+    "test_file": "01_sentiment_groups_1_8.jsonl",
+    "train_file_rows_used": 887,
+    "train_rows": 753,
+    "train_labels": {
+      "negative": 351,
+      "positive": 402
+    },
+    "val_rows": 134,
+    "val_labels": {
+      "negative": 63,
+      "positive": 71
+    },
+    "test_rows": 255,
+    "test_labels": {
+      "negative": 107,
+      "positive": 148
+    },
+    "cleaning": "strip URLs and @mentions, collapse whitespace (same as the benchmark pipeline)"
+  },
+  "overlap_checks": {
+    "exact_id_or_text_overlap_train_test": 0,
+    "train_rows_sharing_a_source_comment_with_test": 10,
+    "dropped_shared_comment_rows": 0,
+    "videos_in_both_train_and_test": 85,
+    "test_videos_total": 98
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "best_epoch": 3,
+      "val_accuracy": 0.7537,
+      "val_loss": 0.622,
+      "history": [
+        {
+          "epoch": 1,
+          "train_loss": 0.6435,
+          "val_loss": 0.5611,
+          "val_accuracy": 0.694,
+          "val_macro_f1": 0.694
+        },
+        {
+          "epoch": 2,
+          "train_loss": 0.3841,
+          "val_loss": 0.611,
+          "val_accuracy": 0.7164,
+          "val_macro_f1": 0.7162
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.284,
+          "val_loss": 0.622,
+          "val_accuracy": 0.7537,
+          "val_macro_f1": 0.7534
+        }
+      ],
+      "test": {
+        "accuracy_pct": 90.98,
+        "accuracy_95ci_pct": [
+          87.45,
+          94.51
+        ],
+        "macro_f1": 0.9075,
+        "f1_positive": 0.922,
+        "precision_positive": 0.9252,
+        "recall_positive": 0.9189,
+        "majority_class_baseline_pct": 58.04,
+        "confusion_matrix": {
+          "tn": 96,
+          "fp": 11,
+          "fn": 12,
+          "tp": 136
+        }
+      }
+    }
+  ],
+  "selected_seed": 42,
+  "test": {
+    "accuracy_pct": 90.98,
+    "accuracy_95ci_pct": [
+      87.45,
+      94.51
+    ],
+    "macro_f1": 0.9075,
+    "f1_positive": 0.922,
+    "precision_positive": 0.9252,
+    "recall_positive": 0.9189,
+    "majority_class_baseline_pct": 58.04,
+    "confusion_matrix": {
+      "tn": 96,
+      "fp": 11,
+      "fn": 12,
+      "tp": 136
+    }
+  },
+  "test_accuracy_across_seeds_pct": {
+    "mean": 90.98,
+    "std": null,
+    "min": 90.98,
+    "max": 90.98
+  }
+}
